@@ -10,7 +10,7 @@
 </svelte:head>
 
 <nav>
-	<h1>placeholder until I smack in the auth !!!!</h1>
+	<h1>TODO List</h1>
 </nav>
 
 {@render children()}
