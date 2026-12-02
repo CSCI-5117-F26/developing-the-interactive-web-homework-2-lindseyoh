@@ -7,6 +7,8 @@ import {getRequestEvent} from '$app/server';
 import {BETTER_AUTH_SECRET, BETTER_AUTH_URL, AUTH0_CLIENT_ID, AUTH0_CLIENT_SECRET, AUTH0_DOMAIN} from '$app/env/private';
 import {mongo_client} from './database.js';
 
+console.log('ye auth0 domain:', JSON.stringify(AUTH0_DOMAIN));
+
 export const auth = betterAuth({
     secret: BETTER_AUTH_SECRET,
     baseURL: BETTER_AUTH_URL,
