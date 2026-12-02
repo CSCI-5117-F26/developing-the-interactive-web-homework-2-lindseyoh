@@ -9,7 +9,7 @@
 </svelte:head>
 
 <nav>
-	<h1>TODO List</h1>
+	<h1 class="title">TODO List</h1>
 </nav>
 
 {@render children()}

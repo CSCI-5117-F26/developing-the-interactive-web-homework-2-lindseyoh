@@ -10,6 +10,6 @@
     }
 </script>
 
-<button onclick={logout}>Log Out</button>
+<button onclick={logout} class="button is-small">Log Out</button>
 
 {@render children()}

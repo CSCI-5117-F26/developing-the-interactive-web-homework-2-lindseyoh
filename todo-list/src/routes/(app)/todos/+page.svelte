@@ -20,16 +20,21 @@
 </style>
 
 <form method="POST" action="?/create">
-    <input name="text" placeholder="write todo here"/>
-    <button>Add Todo</button>
+    <input name="text" class="input" placeholder="write todo here"/>
+    <button class="button is-primary">Add Todo</button>
 </form>
 
-<h1>Todos:</h1>
+<h1 class="title">Todos:</h1>
 {#each data.todos as todo}
-    <a class="preview" href="/todo/{todo.id}">{todo.text}</a>
+<div class="box level">
+    <div class="level-left preview">
+        <a class="preview" href="/todo/{todo.id}">{todo.text}</a>   
+    </div>
     <form method="POST" action="?/markDone">
-    <input type="hidden" name="id" value={todo.id}/>
-    <button>Mark as Done</button>
-</form>
+        <input type="hidden" name="id" value={todo.id}/>
+        <button class="button is-done">Mark as Done</button>
+    </form>
+</div>
+
 {/each}
-<a href="/done">View Done Items</a>
+<a href="/done" class="button is-small">View Done Items</a>

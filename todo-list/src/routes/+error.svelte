@@ -1,1 +1,1 @@
-<h1>error page</h1>
+<h1 class="title">error page</h1>

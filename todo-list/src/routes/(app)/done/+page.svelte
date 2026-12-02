@@ -19,8 +19,11 @@
     }
 </style>
 
-<h1>Done:</h1>
+<h1 class="title">Done:</h1>
 {#each data.todos as todo}
+<div class="box">
     <a class="done preview" href="/todo/{todo.id}">{todo.text}</a>
+</div>
+    
 {/each}
-<a href="/todos">Back to Todos</a>
+<a href="/todos" class="button is-small">Back to Todos</a>
