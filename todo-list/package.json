@@ -32,6 +32,7 @@
 		"@better-auth/mongo-adapter": "^1.7.29",
 		"@vercel/functions": "^3.11.4",
 		"better-auth": "^1.7.29",
+		"bulma": "^1.0.4",
 		"mongodb": "^7.9.1"
 	}
 }
