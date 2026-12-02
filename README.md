@@ -15,10 +15,10 @@ Please fill out all of the following sections to help us grade your submission:
 
 ## Challenge Task
 
-* I started the challenge task: [yes/no]
-* I completed the challenge task: [yes/no]
+* I started the challenge task: [no]
+* I completed the challenge task: [no]
 
 
 ## Any Extra Notes?
 
-Fill in this with anything else you would like us to know about your submission.
+* Auth0 was used as my single sign on (with Generic OAuth plugin)
