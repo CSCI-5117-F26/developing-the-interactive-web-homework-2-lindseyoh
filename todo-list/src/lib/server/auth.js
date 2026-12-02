@@ -17,7 +17,8 @@ export const auth = betterAuth({
                 auth0({
                     clientId: AUTH0_CLIENT_ID,
                     clientSecret: AUTH0_CLIENT_SECRET,
-                    domain: AUTH0_DOMAIN
+                    domain: AUTH0_DOMAIN,
+                    postLogoutRedirectURI: '/'
                 })
             ]
         }),

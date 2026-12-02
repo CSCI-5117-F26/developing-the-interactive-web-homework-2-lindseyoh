@@ -2,14 +2,14 @@ import {todos} from '#lib/server/database.js';
 import {error, fail} from '@sveltejs/kit';
 import {BSON} from 'mongodb';
 
-export async function load({params}) {
+export async function load({params, locals}) {
     if (!BSON.ObjectId.isValid(params.id)) {
         error(404, "404 not found");
     }
 
     const todo = await todos.findOne({
         _id: new BSON.ObjectId(params.id),
-        userId: 'test-user'
+        userId: locals.user.id
     });
 
     if (!todo) {
@@ -27,7 +27,7 @@ export async function load({params}) {
 
 
 export const actions = { 
-    save: async ({request, params}) => {
+    save: async ({request, params, locals}) => {
 
         const formData = await request.formData();
         const text = formData.get('text')?.toString().trim();
@@ -35,13 +35,13 @@ export const actions = {
             return fail(400, { error: 'Todo cannot be empty' });
         } 
         await todos.updateOne(
-            { _id: new BSON.ObjectId(params.id), userId: 'test-user'},
+            { _id: new BSON.ObjectId(params.id), userId: locals.user.id},
             { $set: {text} }
         );
     },
-    markDone: async ({params}) => {
+    markDone: async ({params, locals}) => {
         await todos.updateOne(
-            { _id: new BSON.ObjectId(params.id), userId: 'test-user'},
+            { _id: new BSON.ObjectId(params.id), userId: locals.user.id},
             { $set: {done: true} }
         );
     }

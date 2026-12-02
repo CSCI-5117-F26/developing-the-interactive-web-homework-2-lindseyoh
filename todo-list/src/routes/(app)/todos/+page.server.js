@@ -4,12 +4,11 @@ import {BSON} from 'mongodb';
 
 // form actions: https://svelte.dev/docs/kit/form-actions
 
-export async function load() {
+export async function load({locals}) {
     const results = await todos
-        .find({userId: 'test-user', done: false})
+        .find({userId: locals.user.id, done: false})
         //newest first
-        .sort({createdAt: -1})
-        .toArray();
+        .sort({createdAt: -1}).toArray();
     return {
         todos: results.map((todo) => ({
             id: todo._id.toString(),
@@ -19,7 +18,7 @@ export async function load() {
 }
 
 export const actions = { 
-    create: async ({request}) => {
+    create: async ({request, locals}) => {
 
         const formData = await request.formData();
         const text = formData.get('text')?.toString().trim();
@@ -27,20 +26,20 @@ export const actions = {
             return fail(400, { error: 'Todo cannot be empty' });
         } 
 
-        // insertOne: https://www.mongodb.com/docs/manual/reference/method/db.collection.insertone/
+        // https://www.mongodb.com/docs/manual/reference/method/db.collection.insertone/
         await todos.insertOne({
             text,
             done: false,
-            userId: 'test-user',
+            userId: locals.user.id,
             createdAt: new Date()
         });
     },
-    markDone: async ({request}) => {
+    markDone: async ({request, locals}) => {
 
         const formData = await request.formData();
         const id = formData.get('id')?.toString();
         await todos.updateOne(
-            { _id: new BSON.ObjectId(id), userId: 'test-user'},
+            { _id: new BSON.ObjectId(id), userId: locals.user.id},
             { $set: {done: true} }
         );
     }
