@@ -9,9 +9,14 @@
         color: gray; 
     }
 
+    .preview {
+        /* overriding some Bulma to make one line preview possible*/
+        flex: 1 1 auto;
+        min-width: 0; 
+    }
     /* Referenced: https://stackoverflow.com/questions/17704539/css-getting-text-in-one-line-rather-than-two */
     /* longer tut I skimmed: https://www.digitalocean.com/community/tutorials/css-prevent-line-break  */
-    .preview {
+    .preview a {
         display: block;
         white-space: nowrap;
         overflow: hidden;
@@ -30,10 +35,16 @@
     <div class="level-left preview">
         <a class="preview" href="/todo/{todo.id}">{todo.text}</a>   
     </div>
-    <form method="POST" action="?/markDone">
-        <input type="hidden" name="id" value={todo.id}/>
-        <button class="button is-done">Mark as Done</button>
-    </form>
+    <div class=level-right>
+        <form method="POST" action="?/markDone">
+            <input type="hidden" name="id" value={todo.id}/>
+            <button class="button is-done">Mark as Done</button>
+        </form>
+        <form method="POST" action="?/delete">
+            <input type="hidden" name="id" value={todo.id}/>
+            <button class="button is-done">Delete TODO</button>
+        </form>
+    </div>
 </div>
 
 {/each}

@@ -1,6 +1,7 @@
 import {todos} from '#lib/server/database.js';
 import { fail } from '@sveltejs/kit';
 import {BSON} from 'mongodb';
+import {redirect} from '@sveltejs/kit';
 
 // form actions: https://svelte.dev/docs/kit/form-actions
 
@@ -42,5 +43,14 @@ export const actions = {
             { _id: new BSON.ObjectId(id), userId: locals.user.id},
             { $set: {done: true} }
         );
+    },
+    delete: async ({request, locals}) => {
+
+        const formData = await request.formData();
+        const id = formData.get('id')?.toString();
+        await todos.deleteOne(
+            { _id: new BSON.ObjectId(id), userId: locals.user.id},
+        );
+        redirect(303, '/todos');
     }
 }

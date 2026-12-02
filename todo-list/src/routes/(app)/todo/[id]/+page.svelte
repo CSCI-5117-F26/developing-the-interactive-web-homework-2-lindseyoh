@@ -2,14 +2,12 @@
     let {data} = $props();
 </script>
 
-<a href="/todos">Back to Todos</a>
+<a href="/todos" class="button is-small">Back to Todos</a>
 <form method="POST" action="?/save">
     <label for="text">Edit TODO:</label>
     <textarea id="text" name="text" class="textarea" placeholder="Write todo here">{data.todo.text}</textarea>
     <button>Save</button>
 </form>
-
-
 
 {#if data.todo.done}
     <p>This todo is donezo !!!</p>
