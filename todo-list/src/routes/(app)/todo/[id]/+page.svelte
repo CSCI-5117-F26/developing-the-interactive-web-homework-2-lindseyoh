@@ -1,14 +1,6 @@
 <script>
     let {data} = $props();
 </script>
-<style>
-    /* .preview {
-        display: block;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        } */
-    </style>
 
 <a href="/todos">Back to Todos</a>
 <form method="POST" action="?/save">
