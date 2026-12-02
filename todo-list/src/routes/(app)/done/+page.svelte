@@ -2,7 +2,7 @@
     let {data} = $props();
 </script>
 <style>
-    /* wanted a strikethrough! */
+    /* wanted a strikethrough whoopee! */
     /* https://www.w3schools.com/cssref/playdemo.php?filename=playcss_text-decoration-line */
     .done { 
         text-decoration: line-through; 
