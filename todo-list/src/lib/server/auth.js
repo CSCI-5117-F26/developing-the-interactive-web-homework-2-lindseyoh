@@ -8,8 +8,6 @@ import {getRequestEvent} from '$app/server';
 import {BETTER_AUTH_SECRET, BETTER_AUTH_URL, AUTH0_CLIENT_ID, AUTH0_CLIENT_SECRET, AUTH0_DOMAIN} from '$app/env/private';
 import {mongo_client} from './database.js';
 
-console.log('ye auth0 domain:', JSON.stringify(AUTH0_DOMAIN));
-
 // manually shoving this in because vercel is being very silly
 const auth0Url = `https://${AUTH0_DOMAIN}`;
 
