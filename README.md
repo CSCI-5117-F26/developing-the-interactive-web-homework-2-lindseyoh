@@ -21,4 +21,6 @@ Please fill out all of the following sections to help us grade your submission:
 
 ## Any Extra Notes?
 
-* Auth0 was used as my single sign on (with Generic OAuth plugin)
+* WHOOPSIE DAISY my auth was using Auth0 for a while, I must've missed the announcement that said we're no longer using single sign-on. Fortunatley just using email and password felt a loooot easier than whatever hoops I was jumping through to try and get GenericOAuth to work so thank you for that
+* Editing a TODO and clicking 'save' doesn't redirect you anywhere. You stay on the edit todo tab until you decide to leave. Unsure if that's what the project would want but thought I'd leave a note here
+* I kinda dig bulma man !!!
