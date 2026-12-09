@@ -2,6 +2,7 @@
     import {authClient} from '#lib/auth.client.js'
     import { goto } from '$app/navigation';
 
+    let name = $state('');
     let email = $state('');
     let password = $state('');
     let err = $state('');
@@ -32,9 +33,8 @@
 
 <section class="section">
     <div class="container">
-        <h1>Todo list</h1>
         <form onsubmit={signup}>
-            <p>Create an Account:</p>
+            <h1 class="title">Create an Account:</h1>
             <div class="field">
                 <label class="label" for="email">Email:</label>
                 <input class="input" bind:value={email} id="email" type="email" placeholder="Enter new email" required/>
@@ -49,8 +49,9 @@
                 <p class="notification is-danger is-light">{err}</p>
             {/if}
     
-            <button class="button is-primary">Log In</button>
+            <button class="button is-primary">Sign Up</button>
         </form>
+        <a href="/" class="">Ya have an account? Click here to log in.</a>
 
     </div>
 </section>

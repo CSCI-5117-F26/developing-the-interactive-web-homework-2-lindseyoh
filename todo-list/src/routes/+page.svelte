@@ -32,9 +32,8 @@
 
 <section class="section">
     <div class="container">
-        <h1>Todo list</h1>
         <form onsubmit={login}>
-            <p>Please log in:</p>
+            <h1 class = "title">Log In:</h1>
             <div class="field">
                 <label class="label" for="email">Email:</label>
                 <input class="input" bind:value={email} id="email" type="email" placeholder="Email" required/>
@@ -50,7 +49,7 @@
             {/if}
     
             <button class="button is-primary">Log In</button>
-            <button onclick={() => goto('/signup')} class="button is-primary">Sign Up</button>
+            <a href="/signup" class="button is-primary">Sign Up</a>
         </form>
     </div>
 </section>
