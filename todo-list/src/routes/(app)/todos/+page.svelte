@@ -24,13 +24,17 @@
     }
 </style>
 
-<form method="POST" action="?/create">
-    <input name="text" class="input" placeholder="write todo here"/>
-    <button class="button is-primary">Add Todo</button>
+<form method="POST" action="?/create" class="field has-addons mb-5">
+    <div class="control is-expanded">
+        <input name="text" class="input" placeholder="write todo here"/>
+    </div>
+    <div class = "control">
+        <button class="button is-primary">Add Todo</button>
+    </div>
 </form>
 
 <h1 class="title">Todos:</h1>
-{#each data.todos as todo}
+{#each data.todos as todo (todo.id)}
 <div class="box level">
     <div class="level-left preview">
         <a class="preview" href="/todo/{todo.id}">{todo.text}</a>   
@@ -46,6 +50,7 @@
         </form>
     </div>
 </div>
-
+{:else}
+    <p class="is-light has-text-centered">No todos yet. Make one above!</p>
 {/each}
 <a href="/done" class="button is-small">View Done Items</a>

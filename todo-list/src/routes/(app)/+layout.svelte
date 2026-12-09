@@ -10,6 +10,20 @@
     }
 </script>
 
-<button onclick={logout} class="button is-small">Log Out</button>
 
-{@render children()}
+<nav class="navbar is-primary">
+    <div class="container">
+        <a class="navbar-item has-text-weight-bold" href="/">Ye Todo App</a>
+        <a class="navbar-item" href="/todos">Todos</a>
+        <a class="navbar-item" href="/done">Done</a>
+        <div class="navbar-item ml-auto">
+            <button onclick={logout} class="button is-small">Log Out</button>
+        </div>
+    </div>
+</nav>
+
+<section class="section">
+    <div class="container is-max-tablet">
+        {@render children()}
+    </div>
+</section>

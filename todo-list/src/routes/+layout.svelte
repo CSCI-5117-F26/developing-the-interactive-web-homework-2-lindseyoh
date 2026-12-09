@@ -8,8 +8,5 @@
 	<link rel="icon" href={favicon} />
 </svelte:head>
 
-<nav>
-	<h1 class="title">TODO List</h1>
-</nav>
 
 {@render children()}

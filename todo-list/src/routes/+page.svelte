@@ -30,28 +30,35 @@
 </style>
 
 
-<section class="section">
-    <div class="container">
-        <form onsubmit={login}>
-            <h1 class = "title">Todo App !!!!!!</h1>
-            <h1 class = "title">Log In:</h1>
-            <div class="field">
-                <label class="label" for="email">Email:</label>
-                <input class="input" bind:value={email} id="email" type="email" placeholder="Email" required/>
-            </div>
-    
-            <div class="field">
-                <label class="label" for="password">Password:</label>
-                <input class="input" bind:value={password} id="password" type="password" placeholder="Password" required/>
+<section class="hero is-primary is-fullheight">
+    <div class="hero-body">
+        <div class="container columns is-centered is-max-tablet">
+            <div class="column-is-7">
+                <h1 class = "title has-text-centered">Todo App !!!!!!</h1>
+
+                <form onsubmit={login}>
+                    
+                    <h1 class = "subtitle has-text-centered">Log in to continue</h1>
+                    <div class="field">
+                        <label class="label" for="email">Email:</label>
+                        <input class="input" bind:value={email} id="email" type="email" placeholder="Email" required/>
+                    </div>
+            
+                    <div class="field">
+                        <label class="label" for="password">Password:</label>
+                        <input class="input" bind:value={password} id="password" type="password" placeholder="Password" required/>
+                    </div>
+        
+                    {#if err}
+                        <p class="notification is-danger is-light">{err}</p>
+                    {/if}
+            
+                    <button class="button is-primary is-fullwidth">Log In</button>
+                    <a href="/signup" class="button is-fullwidth">Sign Up</a>
+                </form>
             </div>
 
-            {#if err}
-                <p class="notification is-danger is-light">{err}</p>
-            {/if}
-    
-            <button class="button is-primary">Log In</button>
-            <a href="/signup" class="button is-primary">Sign Up</a>
-        </form>
+        </div>
     </div>
 </section>
 

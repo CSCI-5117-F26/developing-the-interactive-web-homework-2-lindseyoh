@@ -31,6 +31,8 @@
         <button class="button is-danger">Delete TODO</button>
     </form>
 </div>
+{:else}
+    <p class="has-text-centered">No done todos yet.</p>
     
 {/each}
 <a href="/todos" class="button is-small">Back to Todos</a>

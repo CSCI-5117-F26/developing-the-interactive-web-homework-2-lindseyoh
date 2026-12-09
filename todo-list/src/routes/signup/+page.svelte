@@ -31,27 +31,30 @@
 </style>
 
 
-<section class="section">
-    <div class="container">
-        <form onsubmit={signup}>
-            <h1 class="title">Create an Account:</h1>
-            <div class="field">
-                <label class="label" for="email">Email:</label>
-                <input class="input" bind:value={email} id="email" type="email" placeholder="Enter new email" required/>
-            </div>
+<section class="hero is-primary is-fullheight">
+    <div class="hero-body">
+        <div class="container columns is-centered">
+            <h1 class="title has-text-centered">Todo App Sign Up</h1>
+            <form class="box" onsubmit={signup}>
+                <h1 class="subtitle has-text-centered">Create an Account:</h1>
+                <div class="field">
+                    <label class="label" for="email">Email:</label>
+                    <input class="input" bind:value={email} id="email" type="email" placeholder="Enter new email" required/>
+                </div>
+        
+                <div class="field">
+                    <label class="label" for="password">Password:</label>
+                    <input class="input" bind:value={password} id="password" type="password" placeholder="Enter new password" required/>
+                </div>
     
-            <div class="field">
-                <label class="label" for="password">Password:</label>
-                <input class="input" bind:value={password} id="password" type="password" placeholder="Enter new password" required/>
-            </div>
-
-            {#if err}
-                <p class="notification is-danger is-light">{err}</p>
-            {/if}
+                {#if err}
+                    <p class="notification is-danger is-light">{err}</p>
+                {/if}
+        
+                <button class="button is-primary is-fullwidth">Sign Up</button>
+            </form>
+            <p class="has-text-centered">If you alr have an account <a href="/" class="">log in bro</a></p>
     
-            <button class="button is-primary">Sign Up</button>
-        </form>
-        <a href="/" class="">Ya have an account? Click here to log in.</a>
-
+        </div>
     </div>
 </section>
