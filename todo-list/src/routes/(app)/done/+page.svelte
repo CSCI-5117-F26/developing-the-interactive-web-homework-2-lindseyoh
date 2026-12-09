@@ -28,7 +28,7 @@
     <a href="/todo/{todo.id}">{todo.text}</a>
     <form method="POST" action="?/delete">
         <input type="hidden" name="id" value={todo.id}/>
-        <button class="button is-done">Delete TODO</button>
+        <button class="button is-danger">Delete TODO</button>
     </form>
 </div>
     

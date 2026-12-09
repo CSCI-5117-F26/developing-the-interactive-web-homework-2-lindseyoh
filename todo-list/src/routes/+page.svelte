@@ -33,6 +33,7 @@
 <section class="section">
     <div class="container">
         <form onsubmit={login}>
+            <h1 class = "title">Todo App !!!!!!</h1>
             <h1 class = "title">Log In:</h1>
             <div class="field">
                 <label class="label" for="email">Email:</label>

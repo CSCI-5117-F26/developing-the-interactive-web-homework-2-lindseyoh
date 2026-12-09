@@ -6,7 +6,7 @@
 <form method="POST" action="?/save">
     <label for="text">Edit TODO:</label>
     <textarea id="text" name="text" class="textarea" placeholder="Write todo here">{data.todo.text}</textarea>
-    <button>Save</button>
+    <button class="button is-primary">Save</button>
 </form>
 
 {#if data.todo.done}

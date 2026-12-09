@@ -38,11 +38,11 @@
     <div class=level-right>
         <form method="POST" action="?/markDone">
             <input type="hidden" name="id" value={todo.id}/>
-            <button class="button is-done">Mark as Done</button>
+            <button class="button">Mark as Done</button>
         </form>
         <form method="POST" action="?/delete">
             <input type="hidden" name="id" value={todo.id}/>
-            <button class="button is-done">Delete TODO</button>
+            <button class="button is-danger">Delete TODO</button>
         </form>
     </div>
 </div>
