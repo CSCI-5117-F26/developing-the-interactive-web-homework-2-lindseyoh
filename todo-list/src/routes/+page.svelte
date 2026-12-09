@@ -1,16 +1,57 @@
 <script>
     import {authClient} from '#lib/auth.client.js'
+    import { goto } from '$app/navigation';
 
-    function login() {
-        authClient.signIn.social({ provider: 'auth0', callbackURL: '/todos'});
+    let email = $state('');
+    let password = $state('');
+    let err = $state('');
+
+
+    async function login(event) {
+        event.preventDefault();
+        const {error} = await authClient.signIn.email({ email, password });
+        if (error) {
+			err = error.message;
+		} else {
+			goto('/todos');
+		}
     }
 </script>
+<style>
+    section {
+        padding: 20px;
+        background-color: #00d1b2;
+    }
+    div.container {
+        background-color: #fff;
+        padding: 20px;
+        border-radius: 10px;
+    }
+</style>
 
 
 <section class="section">
     <div class="container">
-        <p>Please log in:</p>
-        <button onclick={login} class="button is-primary">Log In</button>
+        <h1>Todo list</h1>
+        <form onsubmit={login}>
+            <p>Please log in:</p>
+            <div class="field">
+                <label class="label" for="email">Email:</label>
+                <input class="input" bind:value={email} id="email" type="email" placeholder="Email" required/>
+            </div>
+    
+            <div class="field">
+                <label class="label" for="password">Password:</label>
+                <input class="input" bind:value={password} id="password" type="password" placeholder="Password" required/>
+            </div>
+
+            {#if err}
+                <p class="notification is-danger is-light">{err}</p>
+            {/if}
+    
+            <button class="button is-primary">Log In</button>
+            <button onclick={() => goto('/signup')} class="button is-primary">Sign Up</button>
+        </form>
     </div>
 </section>
 
