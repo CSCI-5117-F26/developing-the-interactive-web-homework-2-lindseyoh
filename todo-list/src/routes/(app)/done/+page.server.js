@@ -20,6 +20,6 @@ export const actions = {
 		const formData = await request.formData();
 		const id = formData.get('id')?.toString();
 		await todos.deleteOne({ _id: new BSON.ObjectId(id), userId: locals.user.id });
-        redirect(303, '/todos');
+        redirect(303, '/done');
 	}
 };
